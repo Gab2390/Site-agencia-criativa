@@ -1,0 +1,235 @@
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-soft: #eef2ff;
+  --text: #17233d;
+  --muted: #57637a;
+  --accent: #5a72ff;
+  --border: #d7e1ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.5rem 4vw;
+  background-color: var(--surface);
+  border-bottom: 0.0625rem solid var(--border);
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2vw, 1.5rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+nav {
+  flex: 1;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  justify-content: flex-end;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+main {
+  max-width: min(64rem, 92vw);
+  margin: 2rem auto;
+  padding: 0 4vw;
+}
+
+section {
+  background-color: var(--surface);
+  border: 0.0625rem solid var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1rem 2.5rem rgba(23, 35, 61, 0.08);
+}
+
+section h2 {
+  margin-top: 0;
+  font-size: clamp(1.6rem, 2.2vw, 2rem);
+}
+
+section p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+#servicos .servicos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.servico-card {
+  background-color: var(--surface-soft);
+  border: 0.0625rem solid var(--border);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.servico-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border: 0.0625rem solid var(--border);
+  border-radius: 0.75rem;
+  background-color: var(--surface-soft);
+  color: var(--text);
+  font: inherit;
+}
+
+button {
+  width: fit-content;
+  padding: 0.95rem 1.5rem;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+button:hover,
+button:focus-visible {
+  transform: translateY(-0.1rem);
+  filter: brightness(1.05);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+header img {
+  width: clamp(6rem, 12vw, 10rem);
+  max-width: 10rem;
+  height: auto;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem 4vw 2rem;
+  color: var(--muted);
+}
+
+/* @mídia carrey */
+@media (max-width: 60em) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    flex: 0 0 100%;
+  }
+
+  nav ul {
+    justify-content: center;
+  }
+}
+
+/* @mídia a lambança aqui */
+@media (max-width: 45em) {
+  header,
+  footer {
+    padding: 1rem 6vw;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  section {
+    padding: 1.25rem;
+  }
+
+  body {
+    font-size: 0.95rem;
+  }
+}
+
+/* @mídia Crazy */
+@media (max-width: 35em) {
+  header {
+    gap: 0.75rem;
+    padding: 0.75rem 4vw;
+  }
+
+  header img {
+    width: 7rem;
+  }
+
+  h1 {
+    font-size: 1.25rem;
+  }
+
+  nav ul {
+    gap: 0.75rem;
+  }
+
+  section {
+    margin-bottom: 1rem;
+  }
+
+  form {
+    gap: 0.75rem;
+  }
+
+  button {
+    width: 100%;
+  }
+}
